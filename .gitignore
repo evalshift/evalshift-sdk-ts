@@ -1,0 +1,23 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tgz
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Capture output (the SDK writes here at runtime)
+.evalshift/
+
+# OS / editor
+.DS_Store
+
+# Local agent tooling and internal design notes (not part of the published SDK)
+.claude/
+.superpowers/
+docs/superpowers/
