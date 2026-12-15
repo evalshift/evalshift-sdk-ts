@@ -37,8 +37,88 @@
     "tests/test_capture_agent.py": {
       "status": "todo"
     },
+    "tests/test_capture_agent.py::test_agent_decorator_accepts_static_conversation_identity": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_agent_session_context_manager_records": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_agent_session_conversation_identity_defaults_to_none": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_agent_session_conversation_identity_written_on_error_path": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_agent_session_writes_conversation_identity_fields": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_agent_session_yields_none_when_gate_off": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_input_hash_is_canonical_hash_of_bound_args": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_non_jsonable_arg_does_not_crash": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_return_value_propagates_when_capturing": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_written_capture_has_envelope_keys": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
     "tests/test_capture_async.py": {
       "status": "todo"
+    },
+    "tests/test_capture_async.py::test_agent_session_async_conversation_identity_written_on_error_path": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_agent_session_async_records": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_agent_session_async_writes_conversation_identity_fields": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_agent_session_async_yields_none_when_gate_off": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_agent_decorator_accepts_static_conversation_identity": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_agent_gate_off_writes_nothing": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_agent_input_hash_canonical": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_agent_return_value_propagates": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_agent_writes_one_schema_valid_capture": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_async.py::test_sync_agent_still_records": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_capture_async_failopen.py": {
       "status": "todo"
@@ -49,8 +129,17 @@
     "tests/test_capture_failopen.py": {
       "status": "todo"
     },
-    "tests/test_capture_gate.py": {
-      "status": "todo"
+    "tests/test_capture_gate.py::test_gate_off_returns_real_value": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_gate.py::test_gate_off_writes_no_files": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_gate.py::test_gate_on_writes_exactly_one_file": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_capture_generation.py::test_allowlist_is_the_frozen_canonical_tuple": {
       "status": "covered",
@@ -124,6 +213,22 @@
     },
     "tests/test_capture_persistence_gate.py": {
       "status": "todo"
+    },
+    "tests/test_capture_persistence_gate.py::test_async_noop_agent_writes_nothing": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_error_only_agent_writes_nothing_and_raises": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_flag_off_preserves_always_write_contract": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_noop_agent_writes_nothing": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_capture_redaction.py": {
       "status": "todo"
@@ -243,8 +348,53 @@
     "tests/test_capture_requested_tool_calls.py": {
       "status": "todo"
     },
-    "tests/test_capture_sampling.py": {
-      "status": "todo"
+    "tests/test_capture_sampling.py::test_a_conversation_is_sampled_whole": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_an_async_conversation_is_sampled_whole": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_mid_rate_drops_when_draw_above": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_mid_rate_keeps_when_draw_below": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sample_rate_one_writes_one": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sample_rate_zero_async_session_yields_none": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sample_rate_zero_session_yields_none": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sample_rate_zero_writes_nothing_async": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sample_rate_zero_writes_nothing_sync": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_sampling_fault_still_captures": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_the_decorators_static_conversation_id_samples_at_random": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_sampling.py::test_unsampled_run_is_true_passthrough": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_capture_streaming.py": {
       "status": "todo"
@@ -382,6 +532,10 @@
       "status": "later",
       "stage": 5
     },
+    "tests/test_config_sink_env.py::test_gate_turned_on_late_drops_captures_instead_of_writing_to_disk": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
     "tests/test_config_sink_env.py::test_is_capture_enabled_is_false_while_the_sink_is_blocked": {
       "status": "covered",
       "by": ["test/config.test.ts"]
@@ -422,9 +576,6 @@
       "status": "later",
       "stage": 5
     },
-    "tests/test_configure.py": {
-      "status": "todo"
-    },
     "tests/test_configure.py::test_active_sink_wraps_when_capture_ttl_set": {
       "status": "covered",
       "by": ["test/hygiene.test.ts"]
@@ -436,6 +587,10 @@
     "tests/test_configure.py::test_active_sink_wraps_when_max_captures_set": {
       "status": "covered",
       "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_capture_routes_into_configured_sink": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_configure.py::test_configure_merges_require_model_call_without_clobber": {
       "status": "covered",
@@ -493,12 +648,17 @@
       "status": "covered",
       "by": ["test/hygiene.test.ts"]
     },
-    "tests/test_conversation_layout.py": {
-      "status": "todo"
-    },
     "tests/test_conversation_layout.py::test_a_new_enough_cli_means_conversation": {
       "status": "not_ported",
       "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_a_session_after_a_decorator_write_still_gets_its_folder": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_a_session_turn_lands_in_its_conversation_folder": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_conversation_layout.py::test_a_sink_can_be_told_to_write_flat": {
       "status": "covered",
@@ -532,6 +692,10 @@
       "status": "not_ported",
       "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
     },
+    "tests/test_conversation_layout.py::test_async_decorator_capture_stays_flat": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
     "tests/test_conversation_layout.py::test_conversation_dir_is_a_stable_hash_of_the_id": {
       "status": "covered",
       "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
@@ -539,6 +703,10 @@
     "tests/test_conversation_layout.py::test_decorator_capture_key_is_flat_in_a_store": {
       "status": "later",
       "stage": 5
+    },
+    "tests/test_conversation_layout.py::test_decorator_capture_stays_flat_with_its_conversation_id": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_conversation_layout.py::test_file_sink_files_a_conversation_turn_in_its_folder": {
       "status": "covered",
@@ -874,6 +1042,22 @@
     "tests/test_redaction_required.py": {
       "status": "todo"
     },
+    "tests/test_redaction_required.py::test_agent_decorator_rejects_none_redact": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_agent_decorator_requires_redact": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_agent_session_async_requires_redact": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_agent_session_requires_redact": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
     "tests/test_redaction_required.py::test_callable_resolves_to_itself": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
@@ -881,6 +1065,10 @@
     "tests/test_redaction_required.py::test_false_resolves_to_none": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_invalid_redact_raises_even_when_gate_is_off": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
     },
     "tests/test_redaction_required.py::test_non_callable_non_bool_is_rejected": {
       "status": "covered",
@@ -1048,6 +1236,30 @@
     },
     "tests/test_sink_touch_points.py": {
       "status": "todo"
+    },
+    "tests/test_sink_touch_points.py::test_agent_decorator_raises_at_decoration": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_sink_touch_points.py::test_agent_session_async_raises_on_entry": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_sink_touch_points.py::test_agent_session_raises_on_entry": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_sink_touch_points.py::test_client_wrappers_raise_at_wrap_time": {
+      "status": "later",
+      "stage": 3
+    },
+    "tests/test_sink_touch_points.py::test_gate_off_never_raises_or_warns": {
+      "status": "covered",
+      "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_sink_touch_points.py::test_langchain_handler_raises_at_construction": {
+      "status": "later",
+      "stage": 4
     },
     "tests/test_smoke.py": {
       "status": "todo"

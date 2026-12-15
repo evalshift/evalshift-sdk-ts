@@ -2,8 +2,9 @@ import { toUSVString } from "node:util";
 import { canonicalJson, compareCodePoints, type JsonValue } from "../json/canonical.js";
 import { toJsonValue } from "../json/coerce.js";
 import { sha256Hex } from "../json/hash.js";
-import { guard } from "../safety.js";
+import { debug, guard } from "../safety.js";
 import { isRecord } from "./shape.js";
+import type { Toolset } from "./state.js";
 
 /** One offered tool in the shape every provider's tools are normalised to. */
 export type NormalizedTool = {
@@ -76,5 +77,20 @@ export function normalizeTools(raw: unknown): NormalizedTool[] | null {
       }
     }
     return result;
+  });
+}
+
+export function resolveToolset(raw: unknown): Toolset | null {
+  return guard("resolve toolset", () => {
+    const tools = normalizeTools(raw);
+    if (!tools) {
+      debug(
+        Array.isArray(raw)
+          ? `unrecognized tool list of length ${raw.length}`
+          : "unrecognized toolset",
+      );
+      return null;
+    }
+    return { tools, fingerprint: fingerprintTools(tools) };
   });
 }
