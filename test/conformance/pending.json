@@ -2,7 +2,6 @@
   "conversation_dirs",
   "env",
   "gc",
-  "redaction",
   "sampling",
   "serialize",
   "store_uri",

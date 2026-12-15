@@ -314,8 +314,64 @@
     "tests/test_redaction.py": {
       "status": "todo"
     },
+    "tests/test_redaction.py::test_clean_string_preserved": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_does_not_mutate_input": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_idempotent": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_masks_bearer_token": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_masks_complete_bearer_tokens_without_swallowing_delimiters": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_masks_email": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_masks_openai_key": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_non_strings_untouched": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_walks_nested_dict_and_list": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
     "tests/test_redaction_required.py": {
       "status": "todo"
+    },
+    "tests/test_redaction_required.py::test_callable_resolves_to_itself": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_false_resolves_to_none": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_non_callable_non_bool_is_rejected": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_none_is_rejected": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_true_resolves_to_default_redactor": {
+      "status": "covered",
+      "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
     },
     "tests/test_safety.py::test_fail_open_logs_swallowed_action_at_debug": {
       "status": "covered",
