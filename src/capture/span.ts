@@ -13,6 +13,7 @@ export interface Span {
   metadata: Fields;
 }
 export class SpanTree {
+  ended = false;
   readonly spans: Span[] = [];
   private order = 0;
   [Symbol.iterator]() {

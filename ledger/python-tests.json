@@ -1104,8 +1104,49 @@
       "status": "covered",
       "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
     },
-    "tests/test_state.py": {
-      "status": "todo"
+    "tests/test_state.py::test_current_parent_defaults_to_none": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_current_toolset_defaults_to_none": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_current_tree_defaults_to_none": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_state_is_isolated_across_threads": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_parent_binds_and_restores": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_parent_restores_previous_on_nesting": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_toolset_accepts_none_for_an_invalid_session_toolset": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_toolset_binds_and_restores": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_toolset_restores_previous_on_nesting": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_tree_binds_and_restores": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
+    },
+    "tests/test_state.py::test_use_tree_restores_previous_on_nesting": {
+      "status": "covered",
+      "by": ["test/capture/state.test.ts"]
     },
     "tests/test_stores_adapters.py": {
       "status": "later",
