@@ -1,0 +1,45 @@
+name: Python SDK drift
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: typescript
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: evalshift/evalshift-sdk
+          ref: main
+          path: python
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+        working-directory: typescript
+      - name: Check every exported file
+        id: fixtures
+        working-directory: typescript
+        run: node scripts/vendor-conformance.mjs --check --from ../python
+      - name: Compare generated cases with Python main even on fixture drift
+        if: ${{ !cancelled() && steps.fixtures.outcome != 'skipped' }}
+        working-directory: typescript
+        env:
+          PYTHONPATH: ${{ github.workspace }}/python/src
+          EVALSHIFT_REFERENCE_ROOT: ${{ github.workspace }}/python/src
+        run: npm run check:parity

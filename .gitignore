@@ -24,3 +24,8 @@ docs/superpowers/
 
 # Local test build
 .build/
+
+# Python parity and CLI checks
+.venv/
+__pycache__/
+.ruff_cache/
