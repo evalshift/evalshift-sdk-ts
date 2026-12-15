@@ -15,6 +15,7 @@ import { buildCapture } from "../trace/serialize.js";
 import { bindArguments, snapshot } from "./arguments.js";
 import { resolveIdentity } from "./identity.js";
 import { errorData, type Outcome, observe } from "./lifecycle.js";
+import { modelCall } from "./model.js";
 import { SpanTree } from "./span.js";
 import { useTree } from "./state.js";
 import { tool } from "./tool.js";
@@ -113,4 +114,4 @@ function startSession(options: SessionOptions): Session {
   return session ? { run: session.run, end: session.end } : { run: (fn) => fn(), end() {} };
 }
 
-export const capture = { tool, agent, agentSession, startSession };
+export const capture = { modelCall, tool, agent, agentSession, startSession };

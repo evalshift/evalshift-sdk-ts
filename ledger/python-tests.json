@@ -34,9 +34,6 @@
     "tests/conformance/test_serialize_parity.py": {
       "status": "todo"
     },
-    "tests/test_capture_agent.py": {
-      "status": "todo"
-    },
     "tests/test_capture_agent.py::test_agent_decorator_accepts_static_conversation_identity": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
@@ -68,6 +65,14 @@
     "tests/test_capture_agent.py::test_non_jsonable_arg_does_not_crash": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_record_model_call_appears_in_trace": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_agent.py::test_record_model_call_is_noop_outside_session": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_agent.py::test_return_value_propagates_when_capturing": {
       "status": "covered",
@@ -128,9 +133,6 @@
     "tests/test_capture_async_failopen.py": {
       "status": "todo"
     },
-    "tests/test_capture_concurrent.py": {
-      "status": "todo"
-    },
     "tests/test_capture_concurrent.py::test_gather_sequence_index_dense_no_collisions": {
       "status": "covered",
       "by": ["test/capture/tool.test.ts"]
@@ -142,6 +144,10 @@
     "tests/test_capture_concurrent.py::test_gather_three_tools_all_recorded": {
       "status": "covered",
       "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_concurrent.py::test_gather_two_agent_sessions_do_not_cross_contaminate_toolsets": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_concurrent.py::test_nested_gather_parentage": {
       "status": "covered",
@@ -226,8 +232,69 @@
       "status": "covered",
       "by": ["test/conformance/generation_config.test.ts"]
     },
-    "tests/test_capture_generation_config.py": {
-      "status": "todo"
+    "tests/test_capture_generation_config.py::test_all_non_allowlisted_records_no_generation_config_key": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_gemini_tool_config_object_lands_as_a_dict": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_model_call_recorder_constructor_config": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_nested_allowlisted_value_stays_real_json": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_non_allowlisted_keys_are_dropped": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_non_jsonable_value_still_writes_the_capture": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_non_jsonable_value_via_model_call_constructor_still_writes": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_non_jsonable_value_via_set_generation_config_still_writes": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_record_model_call_drops_non_dict_generation_config": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_record_model_call_stamps_generation_config": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_record_model_call_without_generation_config_has_no_key": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_recorder_constructor_is_fail_open_on_self_referential_config": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_recorder_constructor_is_fail_open_on_unstringable_value": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_set_generation_config_inert_without_session": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_set_generation_config_mid_stream_last_write_wins": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_generation_config.py::test_tool_use_constraints_land_on_the_event": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_hygiene_e2e.py": {
       "status": "todo"
@@ -236,12 +303,13 @@
       "status": "later",
       "stage": 5
     },
-    "tests/test_capture_persistence_gate.py": {
-      "status": "todo"
-    },
     "tests/test_capture_persistence_gate.py::test_async_noop_agent_writes_nothing": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_async_real_agent_writes_one_capture": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_persistence_gate.py::test_error_only_agent_writes_nothing_and_raises": {
       "status": "covered",
@@ -251,16 +319,37 @@
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
     },
+    "tests/test_capture_persistence_gate.py::test_model_call_then_error_is_kept_and_raises": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
     "tests/test_capture_persistence_gate.py::test_noop_agent_writes_nothing": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_real_agent_writes_one_capture": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_persistence_gate.py::test_tool_only_agent_writes_nothing": {
       "status": "covered",
       "by": ["test/capture/tool.test.ts"]
     },
-    "tests/test_capture_redaction.py": {
-      "status": "todo"
+    "tests/test_capture_redaction.py::test_decorator_redactor_masks_tool_and_model": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_redaction.py::test_no_redactor_keeps_payload_verbatim": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_redaction.py::test_redactor_failure_drops_capture_but_host_returns": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_redaction.py::test_tool_input_hash_uses_redacted_arguments": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_requested.py::test_a_non_string_call_id_becomes_none": {
       "status": "covered",
@@ -374,8 +463,89 @@
       "status": "covered",
       "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
     },
-    "tests/test_capture_requested_tool_calls.py": {
-      "status": "todo"
+    "tests/test_capture_requested_tool_calls.py::test_async_streaming_recorder_records_requested_tool_calls": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_dropped_value_is_logged_at_debug": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_items_are_normalised_to_exactly_the_three_contract_keys": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_list_with_no_usable_items_records_nothing_rather_than_empty": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_missing_arguments_and_call_id_get_contract_defaults": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_non_dict_arguments_degrade_to_empty_dict": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_non_list_value_is_dropped_fail_open": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_non_string_call_id_is_coerced_to_string": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_record_model_call_empty_list_records_an_asserted_empty_list": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_record_model_call_explicit_none_leaves_field_none": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_record_model_call_omitting_requested_tool_calls_leaves_field_none": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_record_model_call_records_requested_tool_calls": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_redactor_masks_requested_tool_call_arguments": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_last_write_wins": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_malformed_value_is_dropped_fail_open": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_outside_a_session_is_inert": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_records_requested_tool_calls": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_requested_tool_call_arguments_are_redacted": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_set_before_entering_still_lands": {
+      "status": "not_ported",
+      "reason": "The JS recorder is only available to the callback after the span opens."
+    },
+    "tests/test_capture_requested_tool_calls.py::test_streaming_recorder_without_the_call_leaves_field_none": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested_tool_calls.py::test_unusable_items_are_dropped_and_usable_ones_kept": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts", "test/capture/requested.test.ts"]
     },
     "tests/test_capture_sampling.py::test_a_conversation_is_sampled_whole": {
       "status": "covered",
@@ -425,8 +595,29 @@
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
     },
-    "tests/test_capture_streaming.py": {
-      "status": "todo"
+    "tests/test_capture_streaming.py::test_async_streaming_model_call": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_streaming.py::test_record_model_call_still_atomic": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_streaming.py::test_streaming_model_call_noop_outside_session": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_streaming.py::test_streaming_model_call_records_once": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_streaming.py::test_streaming_start_end_ts_reflect_enter_exit": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_streaming.py::test_streaming_without_set_usage_defaults_and_derives_latency": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_capture_tool.py::test_nested_tool_parentage": {
       "status": "covered",
@@ -452,8 +643,153 @@
       "status": "covered",
       "by": ["test/capture/tool.test.ts"]
     },
-    "tests/test_capture_toolset.py": {
-      "status": "todo"
+    "tests/test_capture_toolset.py::test_agent_decorator_raises_at_decoration_time_not_call_time": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_agent_decorator_requires_tools": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_agent_decorator_requires_tools_even_when_gate_is_off": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_agent_session_async_requires_tools": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_agent_session_requires_tools": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_capture_model_call_requires_tools": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_empty_session_toolset_is_inherited_as_a_real_empty_list": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_partially_unrecognised_tool_list_leaves_both_fields_unstamped": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_raising_fingerprint_logs_at_debug": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_inherits_session_toolset_via_agent_decorator": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_inherits_session_toolset_via_agent_session": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_inherits_session_toolset_via_agent_session_async": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_outside_a_session_is_a_silent_noop": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_own_tools_overrides_session_toolset": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_raising_fingerprint_leaves_event_and_fields_intact": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_requires_tools": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_stamps_tools_offered_and_toolset_ref": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_tools_none_without_any_session_toolset_leaves_fields_unstamped": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_toolset_ref_sidecar_is_written_to_disk": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_uncopyable_schema_leaves_event_intact": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_record_model_call_without_tools_call_writes_no_toolset_fields_by_default": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_session_toolset_raising_fingerprint_leaves_session_toolset_unset": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_streaming_model_call_inherits_session_toolset": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_streaming_model_call_outside_a_session_is_inert": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_streaming_model_call_own_tools_overrides_session_toolset": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_streaming_model_call_raising_fingerprint_leaves_event_intact": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_streaming_model_call_stamps_tools_offered_and_toolset_ref": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_toolset_fields_survive_redaction": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_toolset_sidecar_falls_back_to_evalshift_dir_when_sink_has_no_base": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_toolset_sidecar_follows_a_configured_filesink_base": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_toolset_sidecar_follows_configured_filesink_base_even_under_hygiene_wrapping": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_two_calls_in_one_session_each_keep_their_own_toolset": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_unrecognised_list_of_tools_logs_its_length_at_debug": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_unrecognised_own_tools_does_not_fall_back_to_session": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_unrecognised_own_tools_leaves_both_fields_unstamped": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_unrecognised_tools_logs_at_debug": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_capture_toolset.py::test_unrecognised_tuple_of_tools_logs_its_length_at_debug": {
+      "status": "not_ported",
+      "reason": "JS has a single Array runtime for tuple and list inputs. The list case covers both."
     },
     "tests/test_config.py::test_active_sink_bare_filesink_when_hygiene_disabled": {
       "status": "covered",
@@ -617,6 +953,10 @@
     "tests/test_config_sink_env.py::test_require_sink_ready_raises_only_with_the_gate_on": {
       "status": "covered",
       "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_toolset_writer_defaults_to_file_sidecar": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_config_sink_env.py::test_toolset_writer_routes_to_object_store_sink": {
       "status": "later",
@@ -1089,8 +1429,9 @@
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
     },
-    "tests/test_redaction_required.py": {
-      "status": "todo"
+    "tests/test_redaction_required.py::test_active_redactor_is_gone": {
+      "status": "not_ported",
+      "reason": "No global active_redactor ever existed in the JS SDK. Public exports are pinned separately."
     },
     "tests/test_redaction_required.py::test_agent_decorator_rejects_none_redact": {
       "status": "covered",
@@ -1112,6 +1453,14 @@
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
     },
+    "tests/test_redaction_required.py::test_configure_no_longer_accepts_redact": {
+      "status": "covered",
+      "by": ["test/capture/contract.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_false_captures_verbatim": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
     "tests/test_redaction_required.py::test_false_resolves_to_none": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
@@ -1127,6 +1476,22 @@
     "tests/test_redaction_required.py::test_none_is_rejected": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_raising_custom_redactor_still_drops_capture": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_session_async_true_masks": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_session_true_masks": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
+    },
+    "tests/test_redaction_required.py::test_true_masks_like_default_redactor": {
+      "status": "covered",
+      "by": ["test/capture/model.test.ts"]
     },
     "tests/test_redaction_required.py::test_true_resolves_to_default_redactor": {
       "status": "covered",
