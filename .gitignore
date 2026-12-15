@@ -21,3 +21,6 @@ npm-debug.log*
 .claude/
 .superpowers/
 docs/superpowers/
+
+# Local test build
+.build/
