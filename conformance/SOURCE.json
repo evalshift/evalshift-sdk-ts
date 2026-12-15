@@ -1,0 +1,24 @@
+{
+  "repository": "evalshift/evalshift-sdk",
+  "commit": "ebf0b88ca20f6d3d54afe8a76b801b3e0f244cf1",
+  "sdk_version": "0.7.1",
+  "files": {
+    "README.md": "e4d00ff3988b0e8cf183a63f50940d25a827f146d26a3a7fb5c6f217305415a1",
+    "fixtures/canonical_json.json": "0d06c4c3382c8ba0df7ddd91bb5116d9e1170d963692add2b5d3bf858becb8cf",
+    "fixtures/conversation_dirs.json": "c1c1fa3694d3113302802cf53a2b4de2ff3963da9de1b17b7aabbbf7ff817a77",
+    "fixtures/env.json": "786beccd0c55cdab9c9599ac191326162546d3cc4c39af194a803c1494c62736",
+    "fixtures/fingerprints.json": "c6abbb1685dea74eae0a28f81c39b14e7ff6a0c027b21d6baca47a802be10923",
+    "fixtures/gc.json": "9b1babe14b11848fa59838fec686e6643f293f7810866e8d48315a7bb3b98142",
+    "fixtures/generation_config.json": "d2220a8b7b6dfd567fe3f2c4ae626e618141ea263704fabb53837c5c119cf0c6",
+    "fixtures/normalize_tools.json": "a09c67447d4682f2a3930f875df521212a8ccf2ab7922dd23d45b81fe3aab0b3",
+    "fixtures/redaction.json": "55695121e183d9e69cda473b5186b5c3093745438cfb2c6a51f26e541811b375",
+    "fixtures/requested_tool_calls.json": "59a8248eb78a334847138ee6342d027433acfb4ddb0989ae2e73e19d72394ec9",
+    "fixtures/sampling.json": "2977df041c1c9230ff07dec8aa0f988e20762de2ef235286cba0bdf2b23b38df",
+    "fixtures/serialize.json": "46d631f852c934b5d1608de7f4c3871781ecc4ac8e0a46767316483e885295e6",
+    "fixtures/store_uri.json": "7db16866e08cb102a5ea95af1b5e59b971b2a543c976f1dd2668da90b18c1f73",
+    "fixtures/suite_segments.json": "f46c6f5490b2220eab8c72052e204ea3c7d9649ddc9e1112ea1e8bba1ec3056e",
+    "fixtures/timestamps.json": "c1daad570a87d36c6d2621d9ca3c4ef2e0c29528ed33f9e3da6a61a94c6c06ed",
+    "manifest.json": "5b5a03a3532d0fc354f6ced0c6fecf7e2e62be9c8cbb7bc0d34dbe520e66157c",
+    "python-tests.json": "f78e8d39eeb4072cb61417d51cbd4e7546b90e1d6927238fc006748e3004b69d"
+  }
+}

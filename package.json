@@ -1,0 +1,53 @@
+{
+  "name": "evalshift-sdk",
+  "version": "0.1.0-next.0",
+  "description": "In-process capture SDK for EvalShift, for TypeScript and JavaScript",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evalshift/evalshift-sdk-ts.git"
+  },
+  "homepage": "https://github.com/evalshift/evalshift-sdk-ts#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node scripts/run-tests.mjs",
+    "check:imports": "node scripts/check-imports.mjs",
+    "check:conformance": "node scripts/vendor-conformance.mjs --check && node scripts/check-conformance.mjs",
+    "check:ledger": "node scripts/check-ledger.mjs --stage 2 --allow-todo",
+    "check:package": "npm run build && publint --strict && attw --pack .",
+    "check": "npm run lint && npm run typecheck && npm run check:imports && npm run check:conformance && npm run check:ledger && npm test && npm run check:package"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "20.19.43",
+    "publint": "0.3.25",
+    "typescript": "7.0.2"
+  }
+}
