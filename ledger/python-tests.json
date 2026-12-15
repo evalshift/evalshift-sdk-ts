@@ -207,8 +207,397 @@
     "tests/test_thread_safety.py": {
       "status": "todo"
     },
-    "tests/test_toolset.py": {
-      "status": "todo"
+    "tests/test_toolset.py::test_anthropic_strict_true_is_carried_onto_the_canonical_tool": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_coerce_schema_deep_copies_dict_so_later_mutation_cannot_alias_it": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_coerce_schema_deep_copies_list_input_schema_so_later_mutation_cannot_alias_it": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_coerce_schema_deep_copies_nested_dict_inside_gemini_parameters": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_coerce_schema_degrades_to_empty_dict_when_deepcopy_itself_raises": {
+      "status": "not_ported",
+      "reason": "Python model_dump and deepcopy hooks have no JS equivalent. JS snapshots use toJSON and enumerable properties."
+    },
+    "tests/test_toolset.py::test_empty_toolset_vector_matches_pinned_fingerprint": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_differs_for_different_toolsets": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_has_sha256_prefix_and_64_char_hex_digest": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_independent_of_dict_key_order": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_independent_of_list_order": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_is_deterministic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_tools_ignores_dict_key_order_directly": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_fingerprint_tools_of_normalized_gemini_schema_object_does_not_raise": {
+      "status": "not_ported",
+      "reason": "Python model_dump and deepcopy hooks have no JS equivalent. JS snapshots use toJSON and enumerable properties."
+    },
+    "tests/test_toolset.py::test_gemini_declarations_get_no_strict_key": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_anthropic_shape": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_bare_list_of_mixed_shapes": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_bare_tuple_of_mixed_shapes": {
+      "status": "not_ported",
+      "reason": "JS callers supply arrays, covered by the mixed and empty list cases."
+    },
+    "tests/test_toolset.py::test_normalize_dict_with_nameless_anthropic_shape_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_dict_without_name_or_function_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_does_not_raise_on_a_variety_of_wrong_types": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_does_not_treat_a_string_as_a_sequence_of_characters": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_does_not_treat_bytes_as_a_sequence_of_ints": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_empty_list_returns_empty_list_not_none": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_empty_tuple_returns_empty_list_not_none": {
+      "status": "not_ported",
+      "reason": "JS callers supply arrays, covered by the mixed and empty list cases."
+    },
+    "tests/test_toolset.py::test_normalize_gemini_duck_typed_shape": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_gemini_schema_model_dump_that_raises_degrades_to_empty_schema": {
+      "status": "not_ported",
+      "reason": "Python model_dump and deepcopy hooks have no JS equivalent. JS snapshots use toJSON and enumerable properties."
+    },
+    "tests/test_toolset.py::test_normalize_gemini_schema_object_is_coerced_via_model_dump": {
+      "status": "not_ported",
+      "reason": "Python model_dump and deepcopy hooks have no JS equivalent. JS snapshots use toJSON and enumerable properties."
+    },
+    "tests/test_toolset.py::test_normalize_gemini_schema_object_without_model_dump_degrades_to_empty_schema": {
+      "status": "not_ported",
+      "reason": "Python model_dump and deepcopy hooks have no JS equivalent. JS snapshots use toJSON and enumerable properties."
+    },
+    "tests/test_toolset.py::test_normalize_gemini_tool_expands_multiple_function_declarations": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_gemini_tool_with_no_declarations_contributes_nothing": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_gemini_tool_with_non_iterable_declarations_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_int_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_list_with_one_unrecognisable_item_is_none_not_partial": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_missing_description_becomes_empty_string_anthropic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_missing_description_becomes_empty_string_gemini": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_missing_description_becomes_empty_string_openai": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_missing_input_schema_becomes_empty_dict": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_none_input_schema_still_becomes_empty_dict": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_none_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_object_without_function_declarations_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_openai_shape": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_preserves_empty_list_input_schema_anthropic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_preserves_empty_string_input_schema_anthropic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_preserves_false_input_schema_anthropic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_preserves_falsy_parameters_value_openai": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_preserves_zero_input_schema_anthropic": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_string_is_unrecognised": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_normalize_tuple_with_one_unrecognisable_item_is_none_not_partial": {
+      "status": "not_ported",
+      "reason": "JS callers supply arrays, covered by the mixed and empty list cases."
+    },
+    "tests/test_toolset.py::test_openai_strict_true_is_carried_onto_the_canonical_tool": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_strict_changes_the_fingerprint": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_strict_false_keeps_the_pinned_fingerprints_byte_for_byte": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_strict_false_or_absent_omits_the_key_entirely": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
+    },
+    "tests/test_toolset.py::test_three_tool_vector_matches_pinned_fingerprint": {
+      "status": "covered",
+      "by": [
+        "test/conformance/normalize_tools.test.ts",
+        "test/conformance/fingerprints.test.ts",
+        "test/capture/toolset.test.ts"
+      ]
     },
     "tests/test_toolset_sink.py": {
       "status": "todo"
