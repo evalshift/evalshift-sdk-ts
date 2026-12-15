@@ -255,8 +255,13 @@
     "tests/test_capture_toolset.py": {
       "status": "todo"
     },
-    "tests/test_config.py": {
-      "status": "todo"
+    "tests/test_config.py::test_active_sink_bare_filesink_when_hygiene_disabled": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_config.py::test_active_sink_wraps_filesink_by_default": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_config.py::test_capture_disabled_by_default": {
       "status": "covered",
@@ -365,6 +370,10 @@
       "status": "later",
       "stage": 5
     },
+    "tests/test_config_sink_env.py::test_env_sink_unset_keeps_filesink": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
     "tests/test_config_sink_env.py::test_error_names_the_legacy_variable_the_user_actually_set": {
       "status": "not_ported",
       "reason": "The TypeScript SDK reads EVALSHIFT_CAPTURE_STORE only (design D7)."
@@ -416,33 +425,73 @@
     "tests/test_configure.py": {
       "status": "todo"
     },
+    "tests/test_configure.py::test_active_sink_wraps_when_capture_ttl_set": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_active_sink_wraps_when_dedup_set": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_active_sink_wraps_when_max_captures_set": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
     "tests/test_configure.py::test_configure_merges_require_model_call_without_clobber": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_configure_merges_without_clobbering_sink": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_configure_sets_require_model_call": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_configure_stores_hygiene_thresholds": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_configure_stores_placeholder_fields": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_configured_sink_is_returned_by_active_sink": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_configured_sink_is_wrapped_under_default_hygiene": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_require_model_call_defaults_false": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_reset_config_restores_default_filesink": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_reset_config_restores_env_defaults_and_clears_dedup_registry": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_configure.py::test_reset_config_restores_require_model_call_default": {
       "status": "covered",
-      "by": ["test/config.test.ts"]
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_sample_rate_alone_does_not_trigger_wrapping": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_should_capture_now_defaults_to_capture_on_fault": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_configure.py::test_should_capture_now_honors_rate": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_conversation_layout.py": {
       "status": "todo"
@@ -567,17 +616,173 @@
       "status": "covered",
       "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
     },
-    "tests/test_hygiene_dedup.py": {
-      "status": "todo"
+    "tests/test_hygiene_dedup.py::test_concurrent_marks_are_not_lost": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
-    "tests/test_hygiene_gc.py": {
-      "status": "todo"
+    "tests/test_hygiene_dedup.py::test_conversation_turns_with_identical_input_are_not_deduped": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
-    "tests/test_hygiene_sample.py": {
-      "status": "todo"
+    "tests/test_hygiene_dedup.py::test_keyed_by_suite_and_hash": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
-    "tests/test_hygiene_sink.py": {
-      "status": "todo"
+    "tests/test_hygiene_dedup.py::test_marked_input_is_duplicate": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_dedup.py::test_reset_registry_clears_marks": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_dedup.py::test_standalone_captures_with_identical_input_and_no_conversation_id_still_deduped": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_dedup.py::test_unseen_input_is_not_duplicate": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_a_conversation_larger_than_the_cap_keeps_only_its_newest_turns": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_a_folder_that_is_not_a_conversation_is_never_touched": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_an_unreadable_or_vanished_folder_does_not_stop_the_rest_of_the_gc": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_count_and_ttl_rules_union": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_count_eviction_keeps_newest_n": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_empty_dir_returns_empty": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_flat_and_conversation_units_share_one_cap_oldest_first": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_flat_only_suites_keep_the_newest_n_after_the_ttl": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_gc_never_touches_a_sibling_toolsets_directory": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_max_captures_one_keeps_only_newest": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_missing_dir_does_not_raise": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_no_thresholds_evicts_nothing": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_one_newer_capture_does_not_evict_a_conversation_at_the_cap": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_only_json_files_are_touched": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_the_boundary_conversation_keeps_its_newest_turns_and_older_ones_go_whole": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_the_count_is_of_what_the_ttl_leaves": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_ttl_eviction_removes_aged_files": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_ttl_evicts_every_old_file_so_an_idle_conversation_goes_whole": {
+      "status": "covered",
+      "by": ["test/conformance/gc.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_gc.py::test_unlink_failure_on_one_file_does_not_abort_rest": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_a_conversation_key_ignores_the_random_draw": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_a_conversations_draw_is_a_stable_hash": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_midrate_drops_when_draw_at_or_above_rate": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_midrate_keeps_when_draw_below_rate": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_none_rate_captures_everything": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_rate_at_or_above_one_captures_everything": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_rate_at_or_below_zero_captures_nothing": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sample.py::test_rate_bounds_still_win_over_a_key": {
+      "status": "covered",
+      "by": ["test/conformance/sampling.test.ts", "test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_dedup_fault_does_not_drop_write": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_dedup_skips_second_identical_input": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_different_inputs_both_written_under_dedup": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_gc_caps_the_suite_across_conversation_folders": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_gc_fault_does_not_drop_write": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_gc_runs_on_filesink_base": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_non_dedup_writes_both": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
+    },
+    "tests/test_hygiene_sink.py::test_satisfies_sink_protocol": {
+      "status": "covered",
+      "by": ["test/hygiene.test.ts"]
     },
     "tests/test_memory_sink.py::test_captures_view_is_non_draining": {
       "status": "covered",

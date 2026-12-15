@@ -1,4 +1,4 @@
-import { warnOnce } from "./safety.js";
+import { guard, warnOnce } from "./safety.js";
 import { seams } from "./seams.js";
 import type { Sink } from "./sinks/base.js";
 import { slot } from "./state.js";
@@ -127,6 +127,7 @@ export function currentConfig(): Readonly<State> {
 }
 
 export function resetConfig(): void {
+  resetRegistry();
   Object.assign(state(), fromEnvironment());
 }
 
@@ -155,4 +156,19 @@ export function configure(options: ConfigureOptions): void {
   if (options.maxCaptures !== undefined) config.maxCaptures = options.maxCaptures;
   if (options.captureTtl !== undefined) config.captureTtl = options.captureTtl;
   if (options.requireModelCall !== undefined) config.requireModelCall = options.requireModelCall;
+}
+
+import { resetRegistry } from "./hygiene/dedup.js";
+import { shouldCapture } from "./hygiene/sample.js";
+import { FileSink } from "./sinks/file.js";
+import { HygieneSink } from "./sinks/hygiene.js";
+export function activeSink(): Sink {
+  const config = state();
+  const sink = config.sink ?? new FileSink();
+  return config.dedup || config.maxCaptures !== null || config.captureTtl !== null
+    ? new HygieneSink(sink, config)
+    : sink;
+}
+export function shouldCaptureNow(key: string | null = null): boolean {
+  return guard("sample capture", () => shouldCapture(state().sampleRate, key)) !== false;
 }
