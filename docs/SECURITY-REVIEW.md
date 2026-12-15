@@ -28,10 +28,10 @@ Weekly drift checks use read-only repository access. They compare the vendored f
 
 The Python export at `152741b` lists 789 tests. The stage gate accounts for 508 through TypeScript or cross-language checks and schedules 188 for later work (87 provider, 38 framework and 63 storage tests). All 93 intentional omissions were reviewed.
 
-| Omitted Python tests | Count | Reason |
-| --- | ---: | --- |
-| Reading, migration, reconstruction and replay | 55 | The SDK only writes captures. The installed CLI separately validates and consumes the output. |
-| Installed CLI detection and legacy store setting | 14 | Node chooses layout directly and only reads the current store setting. |
-| Python-specific types, lifecycle, package metadata and descriptor handling | 24 | JavaScript has distinct serialization, callbacks and filesystem interfaces. Coverage includes argument mapping, non-Error throws, cleanup and concurrent sidecar writes. |
+| Omitted Python tests                                                       | Count | Reason                                                                                                                                                                   |
+| -------------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Reading, migration, reconstruction and replay                              |    55 | The SDK only writes captures. The installed CLI separately validates and consumes the output.                                                                            |
+| Installed CLI detection and legacy store setting                           |    14 | Node chooses layout directly and only reads the current store setting.                                                                                                   |
+| Python-specific types, lifecycle, package metadata and descriptor handling |    24 | JavaScript has distinct serialization, callbacks and filesystem interfaces. Coverage includes argument mapping, non-Error throws, cleanup and concurrent sidecar writes. |
 
 The fixture gate covers 641 cases in 14 families, including explicit JavaScript results for the 11 nonportable cases. The Python model checks complement these fixtures. They do not prove every possible provider response or platform-specific filesystem behavior.
