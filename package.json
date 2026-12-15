@@ -53,7 +53,8 @@
     "check:package": "npm run build && node scripts/check-exports.mjs && publint --strict && attw --pack . && npm run check:consumers",
     "check": "npm run lint && npm run typecheck && npm run check:imports && npm run check:conformance && npm run check:ledger && npm test && npm run check:package",
     "check:consumers": "node scripts/check-consumers.mjs",
-    "check:parity": "npm run build && uv run --locked --project conformance-py node conformance-py/compare.mjs"
+    "check:parity": "npm run build && uv run --locked --project conformance-py node conformance-py/compare.mjs",
+    "check:cli": "npm run build && uv run --locked --project conformance-py python conformance-py/cli_check.py"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",

@@ -1,0 +1,19 @@
+version: 1
+prompts:
+  - id: replay
+    detection: manual
+    content: "{input}"
+    variables: [input]
+defaults:
+  source_model: gemini-2.5-flash
+  target_model: gemini-2.5-pro
+  cache: false
+evaluators:
+  tool_selection:
+    - name: order_lookup
+      conformance: expected
+      divergence: set
+suites:
+  support:
+    source: captured
+    path: .evalshift/suites/support/golden.jsonl

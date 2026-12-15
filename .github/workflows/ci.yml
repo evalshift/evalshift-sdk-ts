@@ -37,3 +37,25 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm run check:parity
+
+  cli:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ["evalshift==1.6.0", "evalshift"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run build
+      - name: List, promote and compare the offline support example
+        env:
+          CLI: ${{ matrix.package }}
+        run: uv run --isolated --no-project --with "$CLI" python conformance-py/cli_check.py
