@@ -1,6 +1,6 @@
 # EvalShift SDK for TypeScript
 
-Package: evalshift-sdk (npm) | version: 0.1.0-next.0 | schema: 2.1.0
+Package: evalshift-sdk (npm) | version: 0.1.0-next.1 | schema: 2.1.0
 
 # Capture API
 

@@ -1,6 +1,7 @@
 """Cross-check Node's wire output with the SDK and the actual CLI models."""
 
 import json
+import os
 import sys
 import traceback
 from importlib.metadata import version
@@ -16,6 +17,10 @@ from pydantic import ValidationError
 
 source = json.loads(Path("conformance/SOURCE.json").read_text())
 assert version("evalshift-sdk") == source["sdk_version"]
+if root := os.environ.get("EVALSHIFT_REFERENCE_ROOT"):
+    assert Path(schema.__file__).resolve().is_relative_to(Path(root).resolve()), (
+        schema.__file__
+    )
 assert schema.SCHEMA_VERSION in schema.SUPPORTED_SCHEMA_VERSIONS
 
 

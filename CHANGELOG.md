@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-next.1 (unreleased)
 
 - Added manual agent, session, tool and streaming model capture for Node.js 20 and later, with ESM and CommonJS entry points.
 - Added disk and memory sinks, toolset sidecars, redaction, sampling, deduplication, retention and isolated test helpers.

@@ -1,0 +1,63 @@
+name: Stage npm release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.version.outputs.channel }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - name: Check Git tag against package version
+        id: version
+        run: node scripts/release-channel.mjs "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run check
+      - run: npm run check:parity
+      - run: npm run check:cli
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarball
+          path: evalshift-sdk-*.tgz
+          if-no-files-found: error
+
+  stage:
+    needs: verify
+    environment: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org/"
+          package-manager-cache: false
+      - run: npm install --global npm@11.17.0 --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarball
+      - name: Stage the verified tarball for maintainer approval
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          CHANNEL: ${{ needs.verify.outputs.channel }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN"
+          npm stage publish ./evalshift-sdk-*.tgz --ignore-scripts --access public --tag "$CHANNEL" --provenance

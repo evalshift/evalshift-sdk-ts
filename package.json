@@ -1,6 +1,6 @@
 {
   "name": "evalshift-sdk",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "In-process capture SDK for EvalShift, for TypeScript and JavaScript",
   "license": "MIT",
   "repository": {
