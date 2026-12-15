@@ -1,5 +1,6 @@
 import { warnOnce } from "./safety.js";
 import { seams } from "./seams.js";
+import type { Sink } from "./sinks/base.js";
 import { slot } from "./state.js";
 import { parseStoreUri, STORE_URI_FORMS } from "./stores/uri.js";
 import { strip } from "./text.js";
@@ -80,9 +81,6 @@ export class SinkConfigurationError extends Error {
   override name = "SinkConfigurationError";
 }
 
-interface Sink {
-  write(envelope: unknown): unknown;
-}
 interface CaptureConfig {
   sink: Sink | null;
   sampleRate: number | null;

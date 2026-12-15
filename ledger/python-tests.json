@@ -447,8 +447,125 @@
     "tests/test_conversation_layout.py": {
       "status": "todo"
     },
-    "tests/test_filesink.py": {
-      "status": "todo"
+    "tests/test_conversation_layout.py::test_a_new_enough_cli_means_conversation": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_a_sink_can_be_told_to_write_flat": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_an_explicit_layout_wins_over_an_old_cli": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_an_explicit_layout_wins_over_the_env": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_an_explicit_store_layout_wins_over_the_env": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_conversation_layout.py::test_an_old_cli_alongside_means_flat_with_one_warning": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_an_older_cli_means_flat": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_an_unset_or_unknown_env_leaves_the_guard_in_charge": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_anything_but_flat_means_conversation_without_an_old_cli": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_conversation_dir_is_a_stable_hash_of_the_id": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_decorator_capture_key_is_flat_in_a_store": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_conversation_layout.py::test_file_sink_files_a_conversation_turn_in_its_folder": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_file_sink_keeps_a_standalone_capture_flat": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_flat_layout_env_restores_the_old_layout": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_conversation_layout.py::test_no_readable_cli_version_means_conversation": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_object_store_keys_mirror_the_local_layout": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_conversation_layout.py::test_only_the_sdks_own_folder_names_count": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_the_env_opts_in_to_conversation_over_an_old_cli": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_the_guard_is_computed_once_per_process": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_the_guard_looks_up_the_cli_distribution": {
+      "status": "not_ported",
+      "reason": "No installed Python CLI version check in Node. Layout is selected by option or environment."
+    },
+    "tests/test_conversation_layout.py::test_writing_flat_overrides_the_layout_only_inside_the_block": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_conversation_layout.py::test_writing_flat_wins_over_everything": {
+      "status": "covered",
+      "by": ["test/conformance/conversation_dirs.test.ts", "test/sinks/file.test.ts"]
+    },
+    "tests/test_filesink.py::test_base_defaults_to_dot_evalshift": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_base_resolves_from_env_dir": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_explicit_base_overrides_env": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_explicit_base_path_layout": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_suite_path_traversal_stays_under_base": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_write_creates_missing_dirs": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_write_degrades_to_noop_on_oserror": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
+    },
+    "tests/test_filesink.py::test_written_json_round_trips": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts", "test/conformance/env.test.ts"]
     },
     "tests/test_hygiene_dedup.py": {
       "status": "todo"
@@ -462,8 +579,17 @@
     "tests/test_hygiene_sink.py": {
       "status": "todo"
     },
-    "tests/test_memory_sink.py": {
-      "status": "todo"
+    "tests/test_memory_sink.py::test_captures_view_is_non_draining": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_memory_sink.py::test_flush_returns_written_captures_then_clears": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_memory_sink.py::test_multiple_writes_preserve_order": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
     },
     "tests/test_migrate.py": {
       "status": "not_ported",
@@ -587,9 +713,6 @@
       "status": "covered",
       "by": ["test/safety.test.ts"]
     },
-    "tests/test_serialize.py": {
-      "status": "todo"
-    },
     "tests/test_serialize.py::test_build_capture_accepts_conversation_params": {
       "status": "covered",
       "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
@@ -613,6 +736,10 @@
     "tests/test_serialize.py::test_canonical_hash_is_key_order_insensitive": {
       "status": "covered",
       "by": ["test/conformance/canonical_json.test.ts"]
+    },
+    "tests/test_serialize.py::test_capture_filename": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
     },
     "tests/test_serialize.py::test_concurrent_tools_keep_stable_order_without_collision": {
       "status": "covered",
@@ -706,8 +833,13 @@
       "status": "covered",
       "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
     },
-    "tests/test_sink_protocol.py": {
-      "status": "todo"
+    "tests/test_sink_protocol.py::test_filesink_satisfies_sink_protocol": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_sink_protocol.py::test_memorysink_satisfies_sink_protocol": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
     },
     "tests/test_sink_touch_points.py": {
       "status": "todo"
@@ -1201,8 +1333,49 @@
         "test/capture/toolset.test.ts"
       ]
     },
-    "tests/test_toolset_sink.py": {
-      "status": "todo"
+    "tests/test_toolset_sink.py::test_concurrent_writers_converge_without_partial_file": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_empty_toolset_gets_real_sidecar_and_ref": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_fchmod_failure_closes_the_temp_file_descriptor": {
+      "status": "not_ported",
+      "reason": "Python descriptor lifecycle fault injection. Node uses writeFileSync with an exclusively owned fd and finally cleanup."
+    },
+    "tests/test_toolset_sink.py::test_fdopen_failure_closes_the_temp_file_descriptor": {
+      "status": "not_ported",
+      "reason": "Python descriptor lifecycle fault injection. Node uses writeFileSync with an exclusively owned fd and finally cleanup."
+    },
+    "tests/test_toolset_sink.py::test_first_write_creates_sidecar": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_second_write_is_noop_returns_same_ref": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_sidecar_is_group_and_other_readable_regardless_of_umask": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_successful_write_never_directly_closes_the_temp_file_descriptor": {
+      "status": "not_ported",
+      "reason": "Python descriptor lifecycle fault injection. Node uses writeFileSync with an exclusively owned fd and finally cleanup."
+    },
+    "tests/test_toolset_sink.py::test_toolset_payload_matches_what_the_sink_writes": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_write_degrades_to_none_on_readonly_dir": {
+      "status": "covered",
+      "by": ["test/sinks/file.test.ts"]
+    },
+    "tests/test_toolset_sink.py::test_write_degrades_to_none_when_fchmod_fails": {
+      "status": "not_ported",
+      "reason": "Python descriptor lifecycle fault injection. Node uses writeFileSync with an exclusively owned fd and finally cleanup."
     }
   }
 }
