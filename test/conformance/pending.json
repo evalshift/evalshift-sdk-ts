@@ -4,7 +4,6 @@
   "gc",
   "generation_config",
   "redaction",
-  "requested_tool_calls",
   "sampling",
   "serialize",
   "store_uri",

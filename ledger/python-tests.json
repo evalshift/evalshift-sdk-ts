@@ -71,8 +71,117 @@
     "tests/test_capture_redaction.py": {
       "status": "todo"
     },
-    "tests/test_capture_requested.py": {
-      "status": "todo"
+    "tests/test_capture_requested.py::test_a_non_string_call_id_becomes_none": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_an_unreadable_tool_call_makes_the_response_unrecognised": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_anthropic_tool_use_blocks": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_arguments_are_json_coerced_and_never_alias_the_response": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_attribute_access_gemini_response_object": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_attribute_access_openai_response_object": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_duck_typed_object_with_a_raising_model_dump_falls_back_to_attributes": {
+      "status": "not_ported",
+      "reason": "Python model_dump and to_dict hooks are specific to Python clients. JS reads response properties directly."
+    },
+    "tests/test_capture_requested.py::test_duck_typed_object_with_model_dump": {
+      "status": "not_ported",
+      "reason": "Python model_dump and to_dict hooks are specific to Python clients. JS reads response properties directly."
+    },
+    "tests/test_capture_requested.py::test_duck_typed_object_with_to_dict": {
+      "status": "not_ported",
+      "reason": "Python model_dump and to_dict hooks are specific to Python clients. JS reads response properties directly."
+    },
+    "tests/test_capture_requested.py::test_empty_containers_are_recognised_as_no_tool_calls": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_every_item_has_exactly_the_three_contract_keys": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_gemini_rest_camel_case_function_call": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_gemini_snake_case_function_call_keeps_an_id_when_present": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_json_arguments_that_are_not_an_object_degrade_to_empty_dict": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_missing_or_empty_arguments_are_an_empty_dict": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_never_raises_on_a_hostile_object": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_non_dict_arguments_degrade_to_empty_dict": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_none_and_empty_list_are_distinguishable": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_openai_chat_completions_tool_calls": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_openai_legacy_function_call": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_openai_responses_api_function_call_items": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_openai_tool_calls_win_over_a_legacy_function_call": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_openai_uses_the_first_choice_only": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_order_is_response_order": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_recognised_response_with_no_tool_calls_is_empty_list": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_self_referential_arguments_degrade_instead_of_raising": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_unparseable_json_arguments_degrade_to_empty_dict": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
+    },
+    "tests/test_capture_requested.py::test_unrecognised_input_is_none": {
+      "status": "covered",
+      "by": ["test/conformance/requested_tool_calls.test.ts", "test/capture/requested.test.ts"]
     },
     "tests/test_capture_requested_tool_calls.py": {
       "status": "todo"
