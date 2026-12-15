@@ -1,0 +1,196 @@
+{
+  "python_sdk_version": "0.7.1",
+  "rows": {
+    "tests/adapters/test_anthropic.py": {
+      "status": "later",
+      "stage": 3
+    },
+    "tests/adapters/test_genai.py": {
+      "status": "later",
+      "stage": 3
+    },
+    "tests/adapters/test_langchain.py": {
+      "status": "later",
+      "stage": 4
+    },
+    "tests/adapters/test_openai.py": {
+      "status": "later",
+      "stage": 3
+    },
+    "tests/adapters/test_wrap.py": {
+      "status": "later",
+      "stage": 3
+    },
+    "tests/conformance/test_capture_conformance.py": {
+      "status": "todo"
+    },
+    "tests/conformance/test_migrate_parity.py": {
+      "status": "not_ported",
+      "reason": "The read side (load_capture, migrations) is not ported: design, non-goals."
+    },
+    "tests/conformance/test_parity.py": {
+      "status": "todo"
+    },
+    "tests/conformance/test_serialize_parity.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_agent.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_async.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_async_failopen.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_concurrent.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_failopen.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_gate.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_generation.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_generation_config.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_hygiene_e2e.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_object_store_routing.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_capture_persistence_gate.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_redaction.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_requested.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_requested_tool_calls.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_sampling.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_streaming.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_tool.py": {
+      "status": "todo"
+    },
+    "tests/test_capture_toolset.py": {
+      "status": "todo"
+    },
+    "tests/test_config.py": {
+      "status": "todo"
+    },
+    "tests/test_config_env_defaults.py": {
+      "status": "todo"
+    },
+    "tests/test_config_sink_env.py": {
+      "status": "todo"
+    },
+    "tests/test_configure.py": {
+      "status": "todo"
+    },
+    "tests/test_conversation_layout.py": {
+      "status": "todo"
+    },
+    "tests/test_filesink.py": {
+      "status": "todo"
+    },
+    "tests/test_hygiene_dedup.py": {
+      "status": "todo"
+    },
+    "tests/test_hygiene_gc.py": {
+      "status": "todo"
+    },
+    "tests/test_hygiene_sample.py": {
+      "status": "todo"
+    },
+    "tests/test_hygiene_sink.py": {
+      "status": "todo"
+    },
+    "tests/test_memory_sink.py": {
+      "status": "todo"
+    },
+    "tests/test_migrate.py": {
+      "status": "not_ported",
+      "reason": "The read side (load_capture, migrations) is not ported: design, non-goals."
+    },
+    "tests/test_migrate_reconstruct.py": {
+      "status": "not_ported",
+      "reason": "The read side (load_capture, migrations) is not ported: design, non-goals."
+    },
+    "tests/test_object_store_sink.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_object_store_sink_background.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_object_store_sink_subprocess.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_readme_links.py": {
+      "status": "todo"
+    },
+    "tests/test_redaction.py": {
+      "status": "todo"
+    },
+    "tests/test_redaction_required.py": {
+      "status": "todo"
+    },
+    "tests/test_safety.py": {
+      "status": "todo"
+    },
+    "tests/test_serialize.py": {
+      "status": "todo"
+    },
+    "tests/test_sink_protocol.py": {
+      "status": "todo"
+    },
+    "tests/test_sink_touch_points.py": {
+      "status": "todo"
+    },
+    "tests/test_smoke.py": {
+      "status": "todo"
+    },
+    "tests/test_span.py": {
+      "status": "todo"
+    },
+    "tests/test_state.py": {
+      "status": "todo"
+    },
+    "tests/test_stores_adapters.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_stores_memory.py": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_stores_uri.py": {
+      "status": "todo"
+    },
+    "tests/test_thread_safety.py": {
+      "status": "todo"
+    },
+    "tests/test_toolset.py": {
+      "status": "todo"
+    },
+    "tests/test_toolset_sink.py": {
+      "status": "todo"
+    }
+  }
+}
