@@ -1,5 +1,11 @@
-import { warnOnce } from "./safety.js";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { resetRegistry } from "./hygiene/dedup.js";
+import { shouldCapture } from "./hygiene/sample.js";
+import { guard, warnOnce } from "./safety.js";
 import { seams } from "./seams.js";
+import type { Sink } from "./sinks/base.js";
+import { FileSink } from "./sinks/file.js";
+import { HygieneSink } from "./sinks/hygiene.js";
 import { slot } from "./state.js";
 import { parseStoreUri, STORE_URI_FORMS } from "./stores/uri.js";
 import { strip } from "./text.js";
@@ -80,9 +86,6 @@ export class SinkConfigurationError extends Error {
   override name = "SinkConfigurationError";
 }
 
-interface Sink {
-  write(envelope: unknown): unknown;
-}
 interface CaptureConfig {
   sink: Sink | null;
   sampleRate: number | null;
@@ -121,20 +124,28 @@ function fromEnvironment(): State {
   };
 }
 
+const overrides = slot("configOverrides", () => new AsyncLocalStorage<State>());
+export function withFreshConfig<T>(fn: () => T): T {
+  return overrides.run(fromEnvironment(), fn);
+}
 function state(): State {
-  return slot("config", fromEnvironment);
+  return overrides.getStore() ?? slot("config", fromEnvironment);
 }
 export function currentConfig(): Readonly<State> {
   return state();
 }
 
 export function resetConfig(): void {
+  resetRegistry();
   Object.assign(state(), fromEnvironment());
 }
 
 export function requireSinkReady(): void {
-  const error = state().sinkError;
-  if (error && gateOn()) throw new SinkConfigurationError(error);
+  const error = guard("check capture store", () => {
+    const message = state().sinkError;
+    return message && gateOn() ? message : null;
+  });
+  if (error) throw new SinkConfigurationError(error);
 }
 
 export function isCaptureEnabled(): boolean {
@@ -157,4 +168,15 @@ export function configure(options: ConfigureOptions): void {
   if (options.maxCaptures !== undefined) config.maxCaptures = options.maxCaptures;
   if (options.captureTtl !== undefined) config.captureTtl = options.captureTtl;
   if (options.requireModelCall !== undefined) config.requireModelCall = options.requireModelCall;
+}
+
+export function activeSink(): Sink {
+  const config = state();
+  const sink = config.sink ?? new FileSink();
+  return config.dedup || config.maxCaptures !== null || config.captureTtl !== null
+    ? new HygieneSink(sink, config)
+    : sink;
+}
+export function shouldCaptureNow(key: string | null = null): boolean {
+  return guard("sample capture", () => shouldCapture(state().sampleRate, key)) !== false;
 }

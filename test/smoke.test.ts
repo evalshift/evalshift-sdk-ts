@@ -9,5 +9,6 @@ it("exports the capture schema version", () => {
 
 it("declares no runtime dependency", () => {
   const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.match(manifest.version, /^\d+\.\d+\.\d+/);
   assert.deepEqual(manifest.dependencies ?? {}, {});
 });
