@@ -16,5 +16,6 @@
     "rootDir": ".",
     "outDir": ".build"
   },
-  "include": ["src", "test"]
+  "include": ["src", "test"],
+  "exclude": ["test/consumers"]
 }

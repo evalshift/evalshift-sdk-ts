@@ -50,8 +50,9 @@
     "check:imports": "node scripts/check-imports.mjs",
     "check:conformance": "node scripts/vendor-conformance.mjs --check && node scripts/check-conformance.mjs --none-pending",
     "check:ledger": "node scripts/check-ledger.mjs --stage 2 --through-task 19",
-    "check:package": "npm run build && node scripts/check-exports.mjs && publint --strict && attw --pack .",
-    "check": "npm run lint && npm run typecheck && npm run check:imports && npm run check:conformance && npm run check:ledger && npm test && npm run check:package"
+    "check:package": "npm run build && node scripts/check-exports.mjs && publint --strict && attw --pack . && npm run check:consumers",
+    "check": "npm run lint && npm run typecheck && npm run check:imports && npm run check:conformance && npm run check:ledger && npm test && npm run check:package",
+    "check:consumers": "node scripts/check-consumers.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
