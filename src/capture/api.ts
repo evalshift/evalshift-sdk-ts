@@ -17,6 +17,7 @@ import { resolveIdentity } from "./identity.js";
 import { errorData, type Outcome, observe } from "./lifecycle.js";
 import { SpanTree } from "./span.js";
 import { useTree } from "./state.js";
+import { tool } from "./tool.js";
 import { resolveToolset } from "./toolset.js";
 
 export interface AgentOptions<A extends unknown[] = unknown[]> {
@@ -93,7 +94,7 @@ function begin(
 }
 
 function agent<This, A extends unknown[], R>(
-  options: AgentOptions<A>,
+  options: AgentOptions<NoInfer<A>>,
   fn: (this: This, ...args: A) => R,
 ): (this: This, ...args: A) => R {
   const redact = prepare(options);
@@ -112,4 +113,4 @@ function startSession(options: SessionOptions): Session {
   return session ? { run: session.run, end: session.end } : { run: (fn) => fn(), end() {} };
 }
 
-export const capture = { agent, agentSession, startSession };
+export const capture = { tool, agent, agentSession, startSession };

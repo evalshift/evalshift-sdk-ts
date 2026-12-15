@@ -77,9 +77,6 @@
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
     },
-    "tests/test_capture_async.py": {
-      "status": "todo"
-    },
     "tests/test_capture_async.py::test_agent_session_async_conversation_identity_written_on_error_path": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
@@ -116,6 +113,14 @@
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
     },
+    "tests/test_capture_async.py::test_async_nested_tool_parentage": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_async.py::test_async_tool_call_and_result": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
     "tests/test_capture_async.py::test_sync_agent_still_records": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
@@ -125,6 +130,26 @@
     },
     "tests/test_capture_concurrent.py": {
       "status": "todo"
+    },
+    "tests/test_capture_concurrent.py::test_gather_sequence_index_dense_no_collisions": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_concurrent.py::test_gather_siblings_are_top_level": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_concurrent.py::test_gather_three_tools_all_recorded": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_concurrent.py::test_nested_gather_parentage": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_concurrent.py::test_no_contextvar_bleed_between_sibling_and_nested": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
     },
     "tests/test_capture_failopen.py": {
       "status": "todo"
@@ -229,6 +254,10 @@
     "tests/test_capture_persistence_gate.py::test_noop_agent_writes_nothing": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_persistence_gate.py::test_tool_only_agent_writes_nothing": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
     },
     "tests/test_capture_redaction.py": {
       "status": "todo"
@@ -399,8 +428,29 @@
     "tests/test_capture_streaming.py": {
       "status": "todo"
     },
-    "tests/test_capture_tool.py": {
-      "status": "todo"
+    "tests/test_capture_tool.py::test_nested_tool_parentage": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_tool.py::test_tool_arguments_bound_by_param_name": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_tool.py::test_tool_arguments_fallback_when_unbindable": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_tool.py::test_tool_decorator_bare_and_named_forms": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_tool.py::test_tool_outside_session_is_passthrough": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
+    },
+    "tests/test_capture_tool.py::test_tool_records_call_and_result": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
     },
     "tests/test_capture_toolset.py": {
       "status": "todo"
@@ -1234,9 +1284,6 @@
       "status": "covered",
       "by": ["test/sinks/file.test.ts"]
     },
-    "tests/test_sink_touch_points.py": {
-      "status": "todo"
-    },
     "tests/test_sink_touch_points.py::test_agent_decorator_raises_at_decoration": {
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
@@ -1260,6 +1307,10 @@
     "tests/test_sink_touch_points.py::test_langchain_handler_raises_at_construction": {
       "status": "later",
       "stage": 4
+    },
+    "tests/test_sink_touch_points.py::test_tool_decorator_raises_at_decoration": {
+      "status": "covered",
+      "by": ["test/capture/tool.test.ts"]
     },
     "tests/test_smoke.py": {
       "status": "todo"
