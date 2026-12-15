@@ -130,8 +130,33 @@
       "status": "covered",
       "by": ["test/capture/agent.test.ts"]
     },
-    "tests/test_capture_async_failopen.py": {
-      "status": "todo"
+    "tests/test_capture_async_failopen.py::test_async_dedup_check_fault_does_not_break_host_or_drop_capture": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_async_gc_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_async_hygiene_sink_construction_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_async_sink_write_non_oserror_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_async_tool_exception_records_error_and_propagates": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_async_user_exception_propagates_and_writes_capture": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_capture_async_failopen.py::test_gather_one_tool_raises_records_that_tools_error": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
     },
     "tests/test_capture_concurrent.py::test_gather_sequence_index_dense_no_collisions": {
       "status": "covered",
@@ -157,8 +182,53 @@
       "status": "covered",
       "by": ["test/capture/tool.test.ts"]
     },
-    "tests/test_capture_failopen.py": {
-      "status": "todo"
+    "tests/test_capture_failopen.py::test_build_capture_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_capture_with_error_event_still_written": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_dedup_check_fault_does_not_break_host_or_drop_capture": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_empty_message_exception_falls_back_to_category": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_gc_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_hygiene_sink_construction_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_keyboardinterrupt_propagates_and_is_recorded": {
+      "status": "not_ported",
+      "reason": "Node process signals do not throw Python KeyboardInterrupt. Non-Error throws are exercised separately."
+    },
+    "tests/test_capture_failopen.py::test_open_span_fault_degrades_to_passthrough": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_sink_write_fault_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_sink_write_non_oserror_does_not_break_host": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_tool_exception_propagates_and_records_error": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
+    },
+    "tests/test_capture_failopen.py::test_user_exception_propagates": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts", "test/capture/agent.test.ts"]
     },
     "tests/test_capture_gate.py::test_gate_off_returns_real_value": {
       "status": "covered",
@@ -296,8 +366,29 @@
       "status": "covered",
       "by": ["test/capture/model.test.ts"]
     },
-    "tests/test_capture_hygiene_e2e.py": {
-      "status": "todo"
+    "tests/test_capture_hygiene_e2e.py::test_capture_ttl_evicts_aged_files": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
+    },
+    "tests/test_capture_hygiene_e2e.py::test_dedup_collapses_identical_inputs": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
+    },
+    "tests/test_capture_hygiene_e2e.py::test_dedup_success_suppresses_later_identical_failure": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
+    },
+    "tests/test_capture_hygiene_e2e.py::test_gc_eviction_of_old_captures_never_orphans_a_toolset_sidecar": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
+    },
+    "tests/test_capture_hygiene_e2e.py::test_max_captures_caps_suite_directory": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
+    },
+    "tests/test_capture_hygiene_e2e.py::test_non_dedup_keeps_identical_inputs": {
+      "status": "covered",
+      "by": ["test/capture/hygiene.test.ts"]
     },
     "tests/test_capture_object_store_routing.py": {
       "status": "later",
@@ -1812,8 +1903,21 @@
       "status": "covered",
       "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
     },
-    "tests/test_thread_safety.py": {
-      "status": "todo"
+    "tests/test_thread_safety.py::test_memory_sink_concurrent_writes": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_thread_safety.py::test_spantree_concurrent_open_close_unique_orders": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_thread_safety.py::test_threaded_agent_sessions_do_not_cross_contaminate_toolsets": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
+    },
+    "tests/test_thread_safety.py::test_threaded_tools_all_recorded": {
+      "status": "covered",
+      "by": ["test/capture/faults.test.ts"]
     },
     "tests/test_toolset.py::test_anthropic_strict_true_is_carried_onto_the_canonical_tool": {
       "status": "covered",

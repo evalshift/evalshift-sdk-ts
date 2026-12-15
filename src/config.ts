@@ -132,8 +132,11 @@ export function resetConfig(): void {
 }
 
 export function requireSinkReady(): void {
-  const error = state().sinkError;
-  if (error && gateOn()) throw new SinkConfigurationError(error);
+  const error = guard("check capture store", () => {
+    const message = state().sinkError;
+    return message && gateOn() ? message : null;
+  });
+  if (error) throw new SinkConfigurationError(error);
 }
 
 export function isCaptureEnabled(): boolean {
