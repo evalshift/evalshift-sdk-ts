@@ -258,14 +258,191 @@
     "tests/test_config.py": {
       "status": "todo"
     },
-    "tests/test_config_env_defaults.py": {
-      "status": "todo"
+    "tests/test_config.py::test_capture_disabled_by_default": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config.py::test_falsy_values_disable": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config.py::test_gate_read_live_not_cached": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config.py::test_truthy_values_enable": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_configure_overrides_env": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_defaults_are_bounded_out_of_the_box": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_capture_ttl_none_sentinel": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_capture_ttl_parsed": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_dedup_malformed_falls_back_to_default": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_dedup_parsed": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_max_captures_malformed_falls_back_to_default": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_max_captures_parsed": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_max_captures_sentinel_disables_cap": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_negative_max_captures_treated_as_unlimited": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_sample_rate_malformed_falls_back": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_sample_rate_off_captures_all": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_sample_rate_parsed": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_zero_sample_rate_captures_nothing": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_env_zero_ttl_disables_expiry": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_config_env_defaults.py::test_reset_config_rereads_env": {
+      "status": "covered",
+      "by": ["test/conformance/env.test.ts", "test/config.test.ts"]
     },
     "tests/test_config_sink_env.py": {
       "status": "todo"
     },
+    "tests/test_config_sink_env.py::test_bad_grammar_is_recorded_at_reset_not_raised": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_blank_new_name_falls_back_to_the_legacy_one": {
+      "status": "not_ported",
+      "reason": "The TypeScript SDK reads EVALSHIFT_CAPTURE_STORE only (design D7)."
+    },
+    "tests/test_config_sink_env.py::test_configure_sink_beats_env": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_configure_with_a_sink_clears_the_error_and_without_one_raises": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_env_sink_blank_is_unset": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_env_sink_selects_object_store_sink": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_config_sink_env.py::test_error_names_the_legacy_variable_the_user_actually_set": {
+      "status": "not_ported",
+      "reason": "The TypeScript SDK reads EVALSHIFT_CAPTURE_STORE only (design D7)."
+    },
+    "tests/test_config_sink_env.py::test_flush_captures_drains_object_store_sink": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_config_sink_env.py::test_is_capture_enabled_is_false_while_the_sink_is_blocked": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_legacy_sink_name_still_selects_the_store": {
+      "status": "not_ported",
+      "reason": "The TypeScript SDK reads EVALSHIFT_CAPTURE_STORE only (design D7)."
+    },
+    "tests/test_config_sink_env.py::test_missing_azure_library_names_both_packages": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_config_sink_env.py::test_missing_library_is_recorded_naming_the_package": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_config_sink_env.py::test_new_name_wins_over_the_legacy_one": {
+      "status": "not_ported",
+      "reason": "The TypeScript SDK reads EVALSHIFT_CAPTURE_STORE only (design D7)."
+    },
+    "tests/test_config_sink_env.py::test_recorded_error_never_leaks_a_secret_bearing_value": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_require_sink_ready_does_not_mutate_the_stored_error": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_require_sink_ready_raises_only_with_the_gate_on": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_config_sink_env.py::test_toolset_writer_routes_to_object_store_sink": {
+      "status": "later",
+      "stage": 5
+    },
+    "tests/test_config_sink_env.py::test_unexpected_open_error_is_recorded_without_its_text": {
+      "status": "later",
+      "stage": 5
+    },
     "tests/test_configure.py": {
       "status": "todo"
+    },
+    "tests/test_configure.py::test_configure_merges_require_model_call_without_clobber": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_configure_merges_without_clobbering_sink": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_configure_sets_require_model_call": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_configure_stores_hygiene_thresholds": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_configure_stores_placeholder_fields": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_require_model_call_defaults_false": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
+    },
+    "tests/test_configure.py::test_reset_config_restores_require_model_call_default": {
+      "status": "covered",
+      "by": ["test/config.test.ts"]
     },
     "tests/test_conversation_layout.py": {
       "status": "todo"
@@ -423,8 +600,33 @@
       "status": "later",
       "stage": 5
     },
-    "tests/test_stores_uri.py": {
-      "status": "todo"
+    "tests/test_stores_uri.py::test_accepted_forms": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_stores_uri.py::test_azure_path_with_dot_or_empty_segment_is_rejected": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_stores_uri.py::test_bad_netloc_is_rejected_without_echoing_it": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_stores_uri.py::test_credential_rejection_does_not_echo_secret": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_stores_uri.py::test_extra_name_per_scheme": {
+      "status": "not_ported",
+      "reason": "pip extras are Python packaging metadata. The JS SDK uses optional peers."
+    },
+    "tests/test_stores_uri.py::test_grammar_rejection_does_not_echo_uri": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
+    },
+    "tests/test_stores_uri.py::test_rejected_forms": {
+      "status": "covered",
+      "by": ["test/conformance/store_uri.test.ts", "test/config.test.ts"]
     },
     "tests/test_thread_safety.py": {
       "status": "todo"
