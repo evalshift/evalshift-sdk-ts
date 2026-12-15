@@ -52,8 +52,65 @@
     "tests/test_capture_gate.py": {
       "status": "todo"
     },
-    "tests/test_capture_generation.py": {
-      "status": "todo"
+    "tests/test_capture_generation.py::test_allowlist_is_the_frozen_canonical_tuple": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_jsonable_coerces_values_nested_inside_a_model_dump": {
+      "status": "not_ported",
+      "reason": "The JS equivalent uses toJSON or enumerable properties instead of Pydantic or str()."
+    },
+    "tests/test_capture_generation.py::test_jsonable_falls_back_to_str_when_model_dump_misbehaves": {
+      "status": "not_ported",
+      "reason": "The JS equivalent uses toJSON or enumerable properties instead of Pydantic or str()."
+    },
+    "tests/test_capture_generation.py::test_jsonable_passes_primitives_and_recurses": {
+      "status": "covered",
+      "by": ["test/json/coerce.test.ts", "test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_jsonable_still_stringifies_objects_without_model_dump": {
+      "status": "not_ported",
+      "reason": "The JS equivalent uses toJSON or enumerable properties instead of Pydantic or str()."
+    },
+    "tests/test_capture_generation.py::test_jsonable_stringifies_non_str_dict_keys": {
+      "status": "covered",
+      "by": ["test/json/coerce.test.ts", "test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_jsonable_uses_model_dump_when_present": {
+      "status": "not_ported",
+      "reason": "The JS equivalent uses toJSON or enumerable properties instead of Pydantic or str()."
+    },
+    "tests/test_capture_generation.py::test_sanitize_coerces_gemini_tool_config_object_to_a_dict": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_does_not_alias_the_input": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_keeps_allowlisted_and_coerces": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_keeps_parallel_tool_calls_false": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_preserves_nested_json_structures": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_records_tool_choice_verbatim": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_returns_none_for_empty_result": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
+    },
+    "tests/test_capture_generation.py::test_sanitize_returns_none_for_non_dict": {
+      "status": "covered",
+      "by": ["test/conformance/generation_config.test.ts"]
     },
     "tests/test_capture_generation_config.py": {
       "status": "todo"

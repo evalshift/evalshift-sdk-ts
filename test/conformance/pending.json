@@ -2,7 +2,6 @@
   "conversation_dirs",
   "env",
   "gc",
-  "generation_config",
   "redaction",
   "sampling",
   "serialize",
