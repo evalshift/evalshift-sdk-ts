@@ -21,24 +21,129 @@
       "status": "later",
       "stage": 3
     },
-    "tests/conformance/test_capture_conformance.py": {
-      "status": "later",
-      "stage": 2,
-      "task": 21
+    "tests/conformance/test_capture_conformance.py::test_conversation_turn_written_via_agent_session_is_cli_valid": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_capture_conformance.py::test_failed_agent_capture_is_still_cli_valid": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_capture_conformance.py::test_written_capture_inner_trace_has_no_schema_version": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_capture_conformance.py::test_written_capture_trace_validates_against_cli_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_capture_conformance.py::test_written_requested_tool_calls_validate_against_cli_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
     },
     "tests/conformance/test_migrate_parity.py": {
       "status": "not_ported",
       "reason": "The read side (load_capture, migrations) is not ported: design, non-goals."
     },
-    "tests/conformance/test_parity.py": {
-      "status": "later",
-      "stage": 2,
-      "task": 21
+    "tests/conformance/test_parity.py::test_agenttrace_fields_match_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
     },
-    "tests/conformance/test_serialize_parity.py": {
-      "status": "later",
-      "stage": 2,
-      "task": 21
+    "tests/conformance/test_parity.py::test_current_version_is_supported": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_envelope_keys_match_vendored_capture_envelope_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_envelope_with_conversation_identity_validates_against_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_event_fields_match_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_event_types_match_vendored_union": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_guardrail_verdicts_accepted": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_requested_tool_call_defaults_arguments_and_call_id": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_requested_tool_call_rejects_extra_keys": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_requested_tool_calls_accepted_by_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_requested_tool_calls_default_to_none_on_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_toolset_fields_accepted_by_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_model_call_toolset_fields_default_to_none_on_vendored_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_reconstruction_map_matches_event_types": {
+      "status": "not_ported",
+      "reason": "Migration dispatch and upgrade-on-read are outside the TypeScript write-only SDK."
+    },
+    "tests/conformance/test_parity.py::test_schema_version_inside_trace_is_rejected": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_schema_version_lives_in_envelope_not_trace": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_parity.py::test_supported_versions_are_exactly_the_ones_upgrade_on_read_can_produce": {
+      "status": "not_ported",
+      "reason": "Migration dispatch and upgrade-on-read are outside the TypeScript write-only SDK."
+    },
+    "tests/conformance/test_parity.py::test_trace_roles_match": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_concurrency_metadata_survives_cli_validation": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_envelope_inner_trace_has_no_schema_version": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_every_event_type_emitted_and_individually_valid": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_serialized_envelope_validates_against_cli_capture_envelope_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_serialized_envelope_with_conversation_identity_validates_against_cli_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_serialized_trace_round_trips_through_cli_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
+    },
+    "tests/conformance/test_serialize_parity.py::test_serialized_trace_validates_against_cli_model": {
+      "status": "covered",
+      "by": ["conformance-py/compare.mjs", "conformance-py/reference.py"]
     },
     "tests/test_capture_agent.py::test_agent_decorator_accepts_static_conversation_identity": {
       "status": "covered",
