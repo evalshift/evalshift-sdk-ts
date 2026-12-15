@@ -151,8 +151,29 @@
     "tests/test_redaction_required.py": {
       "status": "todo"
     },
-    "tests/test_safety.py": {
-      "status": "todo"
+    "tests/test_safety.py::test_fail_open_logs_swallowed_action_at_debug": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
+    },
+    "tests/test_safety.py::test_fail_open_swallows_exception": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
+    },
+    "tests/test_safety.py::test_fail_open_yields_for_success": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
+    },
+    "tests/test_safety.py::test_guard_logs_swallowed_action_at_debug": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
+    },
+    "tests/test_safety.py::test_guard_returns_none_on_failure": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
+    },
+    "tests/test_safety.py::test_guard_returns_value_on_success": {
+      "status": "covered",
+      "by": ["test/safety.test.ts"]
     },
     "tests/test_serialize.py": {
       "status": "todo"
