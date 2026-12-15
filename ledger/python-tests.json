@@ -488,9 +488,6 @@
     "tests/test_readme_links.py": {
       "status": "todo"
     },
-    "tests/test_redaction.py": {
-      "status": "todo"
-    },
     "tests/test_redaction.py::test_clean_string_preserved": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
@@ -522,6 +519,22 @@
     "tests/test_redaction.py::test_non_strings_untouched": {
       "status": "covered",
       "by": ["test/conformance/redaction.test.ts", "test/redaction/defaults.test.ts"]
+    },
+    "tests/test_redaction.py::test_redact_tree_leaves_non_payload_fields": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/conformance/redaction.test.ts"]
+    },
+    "tests/test_redaction.py::test_redact_tree_masks_model_fields": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/conformance/redaction.test.ts"]
+    },
+    "tests/test_redaction.py::test_redact_tree_masks_requested_tool_call_arguments": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/conformance/redaction.test.ts"]
+    },
+    "tests/test_redaction.py::test_redact_tree_masks_tool_fields": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/conformance/redaction.test.ts"]
     },
     "tests/test_redaction.py::test_walks_nested_dict_and_list": {
       "status": "covered",
@@ -577,6 +590,122 @@
     "tests/test_serialize.py": {
       "status": "todo"
     },
+    "tests/test_serialize.py::test_build_capture_accepts_conversation_params": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_build_capture_conversation_params_default_to_none": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_build_fixture_table_keys_by_call_id_and_input_hash": {
+      "status": "not_ported",
+      "reason": "Python reader and replay helpers are outside the write-only SDK."
+    },
+    "tests/test_serialize.py::test_canonical_hash_distinguishes_values": {
+      "status": "covered",
+      "by": ["test/conformance/canonical_json.test.ts"]
+    },
+    "tests/test_serialize.py::test_canonical_hash_is_deterministic": {
+      "status": "covered",
+      "by": ["test/conformance/canonical_json.test.ts"]
+    },
+    "tests/test_serialize.py::test_canonical_hash_is_key_order_insensitive": {
+      "status": "covered",
+      "by": ["test/conformance/canonical_json.test.ts"]
+    },
+    "tests/test_serialize.py::test_concurrent_tools_keep_stable_order_without_collision": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_conversation_fields_default_to_none": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_conversation_fields_round_trip_through_dumps_and_load_capture": {
+      "status": "not_ported",
+      "reason": "Python reader and replay helpers are outside the write-only SDK."
+    },
+    "tests/test_serialize.py::test_conversation_fields_round_trip_through_to_jsonable": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_envelope_has_exactly_envelope_keys": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_events_carry_evalshift_timing_metadata": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_identity_defaults_derive_from_capture": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_input_hash_byte_identical_to_previous_behavior_when_conversation_id_none": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_input_hash_differs_across_conversation_id_for_identical_agent_input_and_turn": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_input_hash_differs_across_turn_index_for_identical_agent_input": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_input_hash_is_canonical_hash_of_agent_input": {
+      "status": "covered",
+      "by": ["test/conformance/canonical_json.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_empty_requested_tool_calls_round_trips_as_empty_not_none": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_empty_tools_offered_list_round_trips_as_empty_not_none": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_requested_tool_calls_default_to_none_when_absent_from_span_data": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_requested_tool_calls_round_trip_from_span_data": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_serializes_to_single_event_with_latency": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_toolset_fields_default_to_none_when_absent_from_span_data": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_model_call_toolset_fields_round_trip_from_span_data": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_parent_call_id_preserved_on_tool_call": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_schema_version_not_in_trace": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_sequence_index_is_dense_and_unique": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_tool_result_carries_input_hash": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
+    "tests/test_serialize.py::test_tool_span_serializes_to_call_and_result": {
+      "status": "covered",
+      "by": ["test/conformance/serialize.test.ts", "test/trace/serialize.test.ts"]
+    },
     "tests/test_sink_protocol.py": {
       "status": "todo"
     },
@@ -586,8 +715,57 @@
     "tests/test_smoke.py": {
       "status": "todo"
     },
-    "tests/test_span.py": {
-      "status": "todo"
+    "tests/test_span.py::test_close_span_assigns_end_order_greater_than_start": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_concurrent_spans_keep_distinct_orders": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_false_for_empty_tree": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_false_for_error_only_tree": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_false_for_tool_only_tree": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_true_for_model_call_then_error": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_true_for_model_call_tree": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_is_persistable_true_for_model_call_with_tool": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_metadata_passed_through": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_open_span_registers_and_assigns_start_order": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_order_is_monotonic_across_spans": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_parent_call_id_links_child_to_parent": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
+    },
+    "tests/test_span.py::test_spans_iterate_in_creation_order": {
+      "status": "covered",
+      "by": ["test/trace/serialize.test.ts", "test/conformance/serialize.test.ts"]
     },
     "tests/test_state.py": {
       "status": "todo"
