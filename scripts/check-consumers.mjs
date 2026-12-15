@@ -16,6 +16,8 @@ try {
       { encoding: "utf8" },
     ),
   );
+  if (!pack.files.some((file) => file.path === "README.md"))
+    throw new Error("Missing packaged README");
   for (const format of ["cjs", "esm"]) {
     const cwd = join(root, format);
     cpSync(join("test/consumers", format), cwd, { recursive: true });

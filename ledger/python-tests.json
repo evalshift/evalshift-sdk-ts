@@ -1581,10 +1581,17 @@
       "status": "later",
       "stage": 5
     },
-    "tests/test_readme_links.py": {
-      "status": "later",
-      "stage": 2,
-      "task": 24
+    "tests/test_readme_links.py::test_link_extractor_sees_every_link_form": {
+      "status": "covered",
+      "by": ["scripts/check-docs.mjs"]
+    },
+    "tests/test_readme_links.py::test_pyproject_ships_readme_as_the_long_description": {
+      "status": "covered",
+      "by": ["scripts/check-consumers.mjs"]
+    },
+    "tests/test_readme_links.py::test_readme_links_resolve_on_pypi": {
+      "status": "covered",
+      "by": ["scripts/check-docs.mjs"]
     },
     "tests/test_redaction.py::test_clean_string_preserved": {
       "status": "covered",

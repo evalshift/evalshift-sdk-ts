@@ -1,0 +1,8 @@
+# EvalShift SDK for TypeScript
+
+> In-process capture for Node.js 20 or later. The Python CLI reads the captures.
+
+- [Quickstart](https://github.com/evalshift/evalshift-sdk-ts/blob/main/README.md)
+- [Complete reference](https://github.com/evalshift/evalshift-sdk-ts/blob/main/llms-full.txt)
+- [API examples](https://github.com/evalshift/evalshift-sdk-ts/blob/main/DOCS.md)
+- [Differences from Python](https://github.com/evalshift/evalshift-sdk-ts/blob/main/docs/DECISIONS.md)
