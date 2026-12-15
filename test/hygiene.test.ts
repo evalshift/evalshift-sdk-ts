@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { readdirSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { it } from "node:test";
 import { SpanTree } from "../src/capture/span.js";
@@ -116,8 +116,6 @@ it("uses a keyed draw or falls back to capturing on a random source failure", ()
     assert.equal(shouldCaptureNow(), false);
   });
 });
-
-import { unlinkSync } from "node:fs";
 
 it("continues after an individual unlink fails", (t) => {
   const root = temp(t);

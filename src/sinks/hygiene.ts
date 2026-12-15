@@ -15,7 +15,7 @@ export class HygieneSink implements Sink {
     readonly wrapped: Sink,
     private readonly options: Hygiene,
   ) {}
-  write(envelope: CaptureEnvelope): string | void | null {
+  write(envelope: CaptureEnvelope): ReturnType<Sink["write"]> {
     const { dedup, maxCaptures, captureTtl } = this.options;
     if (dedup && guard("dedup check", () => isDuplicate(envelope.suite, envelope.input_hash)))
       return null;

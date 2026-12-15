@@ -23,19 +23,24 @@ import { resolveToolset } from "./toolset.js";
 
 export interface AgentOptions<A extends unknown[] = unknown[]> {
   suite: string;
+  /** Choose true for default masking, false for verbatim payloads, or a custom redactor. */
   redact: RedactSetting;
+  /** Provider tool definitions. Pass [] when there are no tools. */
   tools: unknown;
-  codeVersion?: string;
-  conversationId?: string;
-  turnIndex?: number;
-  parentCaptureId?: string;
-  arguments?: (...args: A) => Record<string, unknown>;
+  codeVersion?: string | undefined;
+  conversationId?: string | undefined;
+  turnIndex?: number | undefined;
+  parentCaptureId?: string | undefined;
+  /** Map arguments to named fields when the one-object or positional default is unsuitable. */
+  arguments?: ((...args: A) => Record<string, unknown>) | undefined;
 }
 export interface SessionOptions extends Omit<AgentOptions, "arguments"> {
   agentInput?: unknown;
 }
 export interface Session {
+  /** Activate this session for the callback and its asynchronous work. */
   run<T>(fn: () => T): T;
+  /** Persist once. Await all work before ending the session. */
   end(error?: unknown): void;
 }
 
@@ -94,6 +99,7 @@ function begin(
   });
 }
 
+/** Wrap each invocation in its own capture, using the flat file layout. */
 function agent<This, A extends unknown[], R>(
   options: AgentOptions<NoInfer<A>>,
   fn: (this: This, ...args: A) => R,
@@ -105,10 +111,12 @@ function agent<This, A extends unknown[], R>(
     return session.run(() => observe(() => fn.apply(this, args), session.finish));
   };
 }
+/** Finish the capture when the callback returns, throws or its promise settles. */
 function agentSession<T>(options: SessionOptions, fn: () => T): T {
   const session = begin(options, prepare(options), false, () => snapshot(options.agentInput));
   return session ? session.run(() => observe(fn, session.finish)) : fn();
 }
+/** Use run to enter the session and end to finish it explicitly. */
 function startSession(options: SessionOptions): Session {
   const session = begin(options, prepare(options), false, () => snapshot(options.agentInput));
   return session ? { run: session.run, end: session.end } : { run: (fn) => fn(), end() {} };

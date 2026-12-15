@@ -5,7 +5,7 @@ import type { JsonValue } from "../json/canonical.js";
 interface EventBase {
   sequence_index: number;
   timestamp: string;
-  metadata: Fields;
+  metadata: Fields & { evalshift: Fields };
 }
 export type TraceEvent = EventBase &
   (

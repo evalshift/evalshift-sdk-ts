@@ -6,10 +6,11 @@ import { errorData, observe } from "./lifecycle.js";
 import { currentParent, currentTree, useParent } from "./state.js";
 
 export interface ToolOptions<A extends unknown[] = unknown[]> {
-  name?: string;
-  arguments?: (...args: A) => Record<string, unknown>;
+  name?: string | undefined;
+  arguments?: ((...args: A) => Record<string, unknown>) | undefined;
 }
 
+/** Record arguments, result or error when the tool runs inside an active session. */
 export function tool<This, A extends unknown[], R>(
   options: ToolOptions<NoInfer<A>> | string,
   fn: (this: This, ...args: A) => R,

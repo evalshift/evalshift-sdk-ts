@@ -105,8 +105,8 @@ it("records one streaming event, snapshots settings and ignores late writes", (t
       [m.output, m.input_tokens, m.output_tokens, m.cost_usd, m.latency_ms],
       ["one two", 3, 4, 1, 125],
     );
-    assert.ok(typeof m.metadata.evalshift === "object");
-    assert.match(JSON.stringify(m.metadata.evalshift), /"start_ts":10,"end_ts":10.125/);
+    assert.equal(m.metadata.evalshift.start_ts, 10);
+    assert.equal(m.metadata.evalshift.end_ts, 10.125);
   }));
 it("closes partial streams on throw and rejection and propagates the same error", (t) =>
   recording(t, async (sink) => {
@@ -298,7 +298,7 @@ it("masks payload and requested arguments before hashing, preserving tool and co
       assert.ok(a?.type === "tool_call" && b?.type === "tool_result");
       assert.deepEqual(a.arguments, { email: "[REDACTED_EMAIL]" });
       assert.equal(b.result, "[REDACTED_EMAIL]");
-      assert.match(JSON.stringify(b.metadata), new RegExp(canonicalHash(a.arguments)));
+      assert.equal(b.metadata.evalshift.input_hash, canonicalHash(a.arguments));
       const calls = models(e);
       for (const m of calls) {
         assert.deepEqual(m.tools_offered, [email]);

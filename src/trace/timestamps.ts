@@ -19,5 +19,6 @@ export function isoTimestamp(ts: number): string {
     micros = 0;
   }
   const base = new Date(seconds * 1000).toISOString().slice(0, -5);
-  return base + (micros ? `.${String(micros).padStart(6, "0")}` : "") + "+00:00";
+  const fraction = micros ? `.${String(micros).padStart(6, "0")}` : "";
+  return `${base}${fraction}+00:00`;
 }

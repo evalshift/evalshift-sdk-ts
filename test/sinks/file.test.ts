@@ -84,7 +84,7 @@ it("writes each pinned sidecar only once", (t) => {
     const tools = JSON.parse(String(c.args.tools_json));
     const fingerprint = fingerprintTools(tools);
     assert.equal(writeToolset(base, tools, fingerprint), c.expect);
-    const file = join(base, "toolsets", fingerprint.slice(7) + ".json");
+    const file = join(base, "toolsets", `${fingerprint.slice(7)}.json`);
     const before = statSync(file);
     assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), {
       schema_version: "1.0.0",
@@ -115,7 +115,7 @@ it("concurrent workers converge on one complete sidecar", async (t) => {
     }),
   );
   assert.deepEqual(results, Array(4).fill([fingerprint]));
-  const file = fingerprint.slice(7) + ".json";
+  const file = `${fingerprint.slice(7)}.json`;
   assert.deepEqual(readdirSync(join(base, "toolsets")), [file]);
   assert.equal(
     JSON.parse(readFileSync(join(base, "toolsets", file), "utf8")).fingerprint,

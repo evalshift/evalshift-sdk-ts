@@ -1,6 +1,11 @@
+import { AsyncLocalStorage } from "node:async_hooks";
+import { resetRegistry } from "./hygiene/dedup.js";
+import { shouldCapture } from "./hygiene/sample.js";
 import { guard, warnOnce } from "./safety.js";
 import { seams } from "./seams.js";
 import type { Sink } from "./sinks/base.js";
+import { FileSink } from "./sinks/file.js";
+import { HygieneSink } from "./sinks/hygiene.js";
 import { slot } from "./state.js";
 import { parseStoreUri, STORE_URI_FORMS } from "./stores/uri.js";
 import { strip } from "./text.js";
@@ -119,8 +124,12 @@ function fromEnvironment(): State {
   };
 }
 
+const overrides = slot("configOverrides", () => new AsyncLocalStorage<State>());
+export function withFreshConfig<T>(fn: () => T): T {
+  return overrides.run(fromEnvironment(), fn);
+}
 function state(): State {
-  return slot("config", fromEnvironment);
+  return overrides.getStore() ?? slot("config", fromEnvironment);
 }
 export function currentConfig(): Readonly<State> {
   return state();
@@ -161,10 +170,6 @@ export function configure(options: ConfigureOptions): void {
   if (options.requireModelCall !== undefined) config.requireModelCall = options.requireModelCall;
 }
 
-import { resetRegistry } from "./hygiene/dedup.js";
-import { shouldCapture } from "./hygiene/sample.js";
-import { FileSink } from "./sinks/file.js";
-import { HygieneSink } from "./sinks/hygiene.js";
 export function activeSink(): Sink {
   const config = state();
   const sink = config.sink ?? new FileSink();

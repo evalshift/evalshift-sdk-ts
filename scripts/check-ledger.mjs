@@ -5,16 +5,23 @@
 //   { "status": "covered", "by": ["test/x.test.ts", ...] }   test-id rows only
 //   { "status": "not_ported", "reason": "..." }
 //   { "status": "later", "stage": 3 }                         fails once --stage reaches 3
-//   { "status": "todo" }                                      fails unless --allow-todo
+//   { "status": "later", "stage": 2, "task": 21 }             due within the stage
 //
-//   node scripts/check-ledger.mjs --stage 2 [--allow-todo]
+//   node scripts/check-ledger.mjs --stage 2 [--through-task 19]
 import { existsSync, readFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const stage = Number(args[args.indexOf("--stage") + 1]);
-const allowTodo = args.includes("--allow-todo");
-if (!args.includes("--stage") || !Number.isInteger(stage)) {
-  console.error("usage: check-ledger.mjs --stage <n> [--allow-todo]");
+const through = args.includes("--through-task")
+  ? Number(args[args.indexOf("--through-task") + 1])
+  : Number.MAX_SAFE_INTEGER;
+if (
+  !args.includes("--stage") ||
+  !Number.isInteger(stage) ||
+  !Number.isSafeInteger(through) ||
+  through < 1
+) {
+  console.error("usage: check-ledger.mjs --stage <n> [--through-task <n>]");
   process.exit(1);
 }
 
@@ -44,9 +51,12 @@ for (const id of tests) {
       problems.push(`${key}: "not_ported" needs a reason`);
   } else if (row.status === "later") {
     if (!Number.isInteger(row.stage)) problems.push(`${key}: "later" needs a stage`);
-    else if (row.stage <= stage) problems.push(`${id}: was due in stage ${row.stage}`);
+    else if (row.task !== undefined && (!Number.isInteger(row.task) || row.task < 1))
+      problems.push(`${key}: invalid task`);
+    else if (row.stage < stage || (row.stage === stage && (row.task ?? 0) <= through))
+      problems.push(`${id}: was due in stage ${row.stage}`);
   } else if (row.status === "todo") {
-    if (!allowTodo) problems.push(`${id}: todo`);
+    problems.push(`${id}: todo`);
   } else {
     problems.push(`${key}: unknown status ${JSON.stringify(row.status)}`);
     continue;

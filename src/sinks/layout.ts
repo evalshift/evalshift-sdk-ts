@@ -42,7 +42,7 @@ export function captureRelpath(
   if (!/^[a-zA-Z0-9_-]+$/u.test(e.capture_id)) throw new Error("invalid capture id");
   const directory =
     layout === "conversation" && e.conversation_id !== null
-      ? conversationDir(e.conversation_id) + "/"
+      ? `${conversationDir(e.conversation_id)}/`
       : "";
   return `${safeSegment(e.suite)}/${directory}${e.capture_id}.json`;
 }

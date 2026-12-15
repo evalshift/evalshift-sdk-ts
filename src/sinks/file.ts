@@ -7,8 +7,8 @@ import { type CaptureLayout, captureRelpath, resolveLayout, safeSegment } from "
 import { resolveBase } from "./paths.js";
 
 export interface FileSinkOptions {
-  base?: string;
-  layout?: CaptureLayout;
+  base?: string | undefined;
+  layout?: CaptureLayout | undefined;
 }
 export class FileSink implements Sink {
   readonly base: string | null;

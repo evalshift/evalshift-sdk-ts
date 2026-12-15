@@ -15,17 +15,17 @@ export interface ModelCallOptions {
   /** null inherits the current session's tools. [] explicitly offers no tools. */
   tools: unknown;
   input?: unknown;
-  generationConfig?: Record<string, unknown>;
+  generationConfig?: Record<string, unknown> | undefined;
 }
 export interface ModelUsage {
-  inputTokens?: number;
-  outputTokens?: number;
-  costUsd?: number;
+  inputTokens?: number | undefined;
+  outputTokens?: number | undefined;
+  costUsd?: number | undefined;
 }
 export interface RecordModelCallOptions extends ModelCallOptions, ModelUsage {
   output?: unknown;
   requestedToolCalls?: unknown;
-  latencyMs?: number;
+  latencyMs?: number | undefined;
 }
 export interface ModelCallRecorder {
   addText(text: string): void;
@@ -74,6 +74,7 @@ function openModel(tree: SpanTree, options: ModelCallOptions) {
   );
 }
 
+/** Record a completed model request in the active session, if any. */
 export function recordModelCall(call: RecordModelCallOptions): void {
   const tree = currentTree();
   if (!tree) return;
@@ -92,6 +93,7 @@ const inert: ModelCallRecorder = Object.freeze({
   setRequestedToolCalls() {},
   setGenerationConfig() {},
 });
+/** Collect streamed text and usage as one call, retaining partial output on failure. */
 export function modelCall<T>(options: ModelCallOptions, fn: (call: ModelCallRecorder) => T): T {
   const tree = currentTree();
   if (!tree) return fn(inert);
