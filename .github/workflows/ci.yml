@@ -59,3 +59,32 @@ jobs:
         env:
           CLI: ${{ matrix.package }}
         run: uv run --isolated --no-project --with "$CLI" python conformance-py/cli_check.py
+
+  overhead:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: candidate
+      - uses: actions/checkout@v7
+        with:
+          # ES-76 Part B. Pin the reference so incremental slowdowns cannot move the budget.
+          ref: eecf7e1dc73692b36f7c8067c0377fc155997892
+          path: reference
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Measure the reference on this runner
+        working-directory: reference
+        run: |
+          npm ci
+          npm run build
+          cp ../candidate/scripts/benchmark.mjs scripts/
+          node scripts/benchmark.mjs --save "$RUNNER_TEMP/medians.json"
+      - name: Enforce twice the reference median per mode
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run benchmark -- --baseline "$RUNNER_TEMP/medians.json"
